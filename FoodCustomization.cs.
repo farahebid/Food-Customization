@@ -1,0 +1,137 @@
+// 1. COMPONENT: IFood
+////Member 4 – Food Customization
+//Decorator
+
+//Responsibilities:
+//-Allow customers to customize their meals.
+//- Add extra ingredients or toppings.
+//- Add cheese, extra sauce, or additional meat.
+//- Update the total price depending on the selected additions.
+//Classes:
+//-IFood
+//- BasicFood
+//- FoodDecorator
+//- ExtraCheese
+//- ExtraSauce
+//- ExtraMeat
+//Pattern: Decorator – dynamically adds extra features and costs to food items without modifying the original food class.
+
+using System;
+
+// 1. COMPONENT
+
+public abstract class IFood
+{
+    public abstract string GetName();
+    public abstract decimal GetPrice();
+}
+
+// 2. CONCRETE COMPONENTS
+
+public class Burger : IFood
+{
+    public override string GetName() => "Burger";
+    public override decimal GetPrice() => 100;
+}
+
+public class Pizza : IFood
+{
+    public override string GetName() => "Pizza";
+    public override decimal GetPrice() => 120;
+}
+
+public class Pasta : IFood
+{
+    public override string GetName() => "Pasta";
+    public override decimal GetPrice() => 90;
+}
+
+public class Chicken : IFood
+{
+    public override string GetName() => "Chicken";
+    public override decimal GetPrice() => 110;
+}
+
+public class Sandwich : IFood
+{
+    public override string GetName() => "Sandwich";
+    public override decimal GetPrice() => 70;
+}
+
+// 3. DECORATOR
+
+public abstract class FoodDecorator : IFood
+{
+    protected IFood food;
+
+    protected FoodDecorator(IFood food)
+    {
+        this.food = food;
+    }
+}
+
+// 4. CONCRETE DECORATORS
+
+public class ExtraCheese : FoodDecorator
+{
+    public ExtraCheese(IFood food) : base(food) { }
+
+    public override string GetName()
+    {
+        return food.GetName() + ", Extra Cheese";
+    }
+
+    public override decimal GetPrice()
+    {
+        return food.GetPrice() + 15;
+    }
+}
+
+public class ExtraSauce : FoodDecorator
+{
+    public ExtraSauce(IFood food) : base(food) { }
+
+    public override string GetName()
+    {
+        return food.GetName() + ", Extra Sauce";
+    }
+
+    public override decimal GetPrice()
+    {
+        return food.GetPrice() + 10;
+    }
+}
+
+public class ExtraMeat : FoodDecorator
+{
+    public ExtraMeat(IFood food) : base(food) { }
+
+    public override string GetName()
+    {
+        return food.GetName() + ", Extra Meat";
+    }
+
+    public override decimal GetPrice()
+    {
+        return food.GetPrice() + 30;
+    }
+}
+
+// 5. MAIN PROGRAM
+
+public class Program
+{
+    public static void Main()
+    {
+        IFood order = new Burger();
+
+        order = new ExtraCheese(order);
+
+        order = new ExtraCheese(order);
+
+        order = new ExtraSauce(order);
+
+        Console.WriteLine("Food: " + order.GetName());
+        Console.WriteLine("Total Price: " + order.GetPrice() + " LE");
+    }
+}
